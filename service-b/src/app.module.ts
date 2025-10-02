@@ -1,0 +1,16 @@
+import { Module } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
+import { LogsModule } from "./logs/logs.module";
+import { ReportsModule } from "./reports/reports.module";
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: [".env", "../.env"],
+    }),
+    LogsModule,
+    ReportsModule,
+  ],
+})
+export class AppModule {}
