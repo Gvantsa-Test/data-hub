@@ -1,0 +1,21 @@
+{
+  "name": "data-hub",
+  "version": "1.0.0",
+  "description": "Data Hub - Microservices Architecture",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "start:dev": "npm run start:dev --workspaces",
+    "start:data-processor": "npm run start:dev --workspace=apps/data-processor",
+    "start:logging": "npm run start:dev --workspace=apps/logging-service",
+    "install:all": "npm install --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

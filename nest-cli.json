@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps",
+  "monorepo": true,
+  "root": "apps/data-processor",
+  "compilerOptions": {
+    "webpack": true,
+    "tsConfigPath": "apps/data-processor/tsconfig.app.json"
+  },
+  "projects": {
+    "data-processor": {
+      "type": "application",
+      "root": "apps/data-processor",
+      "entryFile": "main",
+      "sourceRoot": "apps/data-processor",
+      "compilerOptions": {
+        "tsConfigPath": "apps/data-processor/tsconfig.app.json"
+      }
+    },
+    "logging-service": {
+      "type": "application",
+      "root": "apps/logging-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/logging-service",
+      "compilerOptions": {
+        "tsConfigPath": "apps/logging-service/tsconfig.app.json"
+      }
+    },
+    "shared": {
+      "type": "library",
+      "root": "libs/shared",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared/tsconfig.lib.json"
+      }
+    }
+  }
+}

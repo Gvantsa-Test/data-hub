@@ -49,11 +49,11 @@ services:
     networks:
       - data-hub-network
 
-  service-a:
+  data-processor:
     build:
-      context: ./service-a
+      context: ./apps/data-processor
       dockerfile: Dockerfile
-    container_name: data-hub-service-a
+    container_name: data-hub-data-processor
     ports:
       - "3001:3001"
     environment:
@@ -68,14 +68,14 @@ services:
     networks:
       - data-hub-network
     volumes:
-      - ./service-a:/app
+      - ./apps/data-processor:/app
       - /app/node_modules
 
-  service-b:
+  logging-service:
     build:
-      context: ./service-b
+      context: ./apps/logging-service
       dockerfile: Dockerfile
-    container_name: data-hub-service-b
+    container_name: data-hub-logging
     ports:
       - "3002:3002"
     environment:
@@ -90,7 +90,7 @@ services:
     networks:
       - data-hub-network
     volumes:
-      - ./service-b:/app
+      - ./apps/logging-service:/app
       - /app/node_modules
 
 volumes:
